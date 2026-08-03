@@ -1,0 +1,9 @@
+[project]
+name = "xybernetex-mdp-lab"
+version = "0.1.0"
+description = "Python-backed Markov Decision Process laboratory"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,40 @@
+{
+  "id": "kingdom",
+  "title": "Medieval Kingdom",
+  "discount": 0.9,
+  "states": [
+    { "id": "prosperity", "label": "Prosperity", "x": 130, "y": 110 },
+    { "id": "shortage", "label": "Food Shortage", "x": 370, "y": 85 },
+    { "id": "unrest", "label": "Civil Unrest", "x": 370, "y": 230 },
+    { "id": "recovery", "label": "Recovery", "x": 600, "y": 155 }
+  ],
+  "actions": [
+    { "id": "tax", "label": "Tax" },
+    { "id": "import", "label": "Import Food" },
+    { "id": "farms", "label": "Expand Farms" }
+  ],
+  "transitions": [
+    { "from": "prosperity", "action": "tax", "to": "prosperity", "probability": 0.7, "reward": 7 },
+    { "from": "prosperity", "action": "tax", "to": "unrest", "probability": 0.3, "reward": -6 },
+    { "from": "prosperity", "action": "import", "to": "prosperity", "probability": 0.8, "reward": 3 },
+    { "from": "prosperity", "action": "import", "to": "shortage", "probability": 0.2, "reward": -2 },
+    { "from": "prosperity", "action": "farms", "to": "recovery", "probability": 1, "reward": 4 },
+    { "from": "shortage", "action": "tax", "to": "unrest", "probability": 0.65, "reward": -9 },
+    { "from": "shortage", "action": "tax", "to": "shortage", "probability": 0.35, "reward": -4 },
+    { "from": "shortage", "action": "import", "to": "recovery", "probability": 0.74, "reward": 3 },
+    { "from": "shortage", "action": "import", "to": "shortage", "probability": 0.26, "reward": -3 },
+    { "from": "shortage", "action": "farms", "to": "recovery", "probability": 0.5, "reward": 2 },
+    { "from": "shortage", "action": "farms", "to": "shortage", "probability": 0.5, "reward": -1 },
+    { "from": "unrest", "action": "tax", "to": "unrest", "probability": 1, "reward": -10 },
+    { "from": "unrest", "action": "import", "to": "recovery", "probability": 0.45, "reward": 1 },
+    { "from": "unrest", "action": "import", "to": "unrest", "probability": 0.55, "reward": -6 },
+    { "from": "unrest", "action": "farms", "to": "recovery", "probability": 0.35, "reward": 2 },
+    { "from": "unrest", "action": "farms", "to": "unrest", "probability": 0.65, "reward": -5 },
+    { "from": "recovery", "action": "tax", "to": "prosperity", "probability": 0.55, "reward": 5 },
+    { "from": "recovery", "action": "tax", "to": "unrest", "probability": 0.45, "reward": -5 },
+    { "from": "recovery", "action": "import", "to": "prosperity", "probability": 0.66, "reward": 3 },
+    { "from": "recovery", "action": "import", "to": "recovery", "probability": 0.34, "reward": 1 },
+    { "from": "recovery", "action": "farms", "to": "prosperity", "probability": 0.78, "reward": 4 },
+    { "from": "recovery", "action": "farms", "to": "recovery", "probability": 0.22, "reward": 2 }
+  ]
+}

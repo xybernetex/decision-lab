@@ -1,0 +1,37 @@
+{
+  "id": "wildfire",
+  "title": "Wildfire Management",
+  "discount": 0.92,
+  "states": [
+    { "id": "watch", "label": "Watch", "x": 120, "y": 130 },
+    { "id": "contained", "label": "Contained", "x": 350, "y": 90 },
+    { "id": "spreading", "label": "Spreading", "x": 350, "y": 210 },
+    { "id": "evacuated", "label": "Evacuated", "x": 590, "y": 150 }
+  ],
+  "actions": [
+    { "id": "monitor", "label": "Monitor" },
+    { "id": "contain", "label": "Contain" },
+    { "id": "evacuate", "label": "Evacuate" }
+  ],
+  "transitions": [
+    { "from": "watch", "action": "monitor", "to": "watch", "probability": 0.55, "reward": 2 },
+    { "from": "watch", "action": "monitor", "to": "spreading", "probability": 0.45, "reward": -7 },
+    { "from": "watch", "action": "contain", "to": "contained", "probability": 0.72, "reward": 4 },
+    { "from": "watch", "action": "contain", "to": "spreading", "probability": 0.28, "reward": -5 },
+    { "from": "watch", "action": "evacuate", "to": "evacuated", "probability": 1, "reward": -2 },
+    { "from": "contained", "action": "monitor", "to": "contained", "probability": 0.85, "reward": 6 },
+    { "from": "contained", "action": "monitor", "to": "spreading", "probability": 0.15, "reward": -6 },
+    { "from": "contained", "action": "contain", "to": "contained", "probability": 1, "reward": 5 },
+    { "from": "contained", "action": "evacuate", "to": "evacuated", "probability": 1, "reward": -3 },
+    { "from": "spreading", "action": "monitor", "to": "spreading", "probability": 0.8, "reward": -10 },
+    { "from": "spreading", "action": "monitor", "to": "evacuated", "probability": 0.2, "reward": -6 },
+    { "from": "spreading", "action": "contain", "to": "contained", "probability": 0.48, "reward": 2 },
+    { "from": "spreading", "action": "contain", "to": "spreading", "probability": 0.52, "reward": -8 },
+    { "from": "spreading", "action": "evacuate", "to": "evacuated", "probability": 1, "reward": -4 },
+    { "from": "evacuated", "action": "monitor", "to": "watch", "probability": 0.35, "reward": 1 },
+    { "from": "evacuated", "action": "monitor", "to": "evacuated", "probability": 0.65, "reward": 0 },
+    { "from": "evacuated", "action": "contain", "to": "contained", "probability": 0.5, "reward": 2 },
+    { "from": "evacuated", "action": "contain", "to": "evacuated", "probability": 0.5, "reward": -1 },
+    { "from": "evacuated", "action": "evacuate", "to": "evacuated", "probability": 1, "reward": -1 }
+  ]
+}
